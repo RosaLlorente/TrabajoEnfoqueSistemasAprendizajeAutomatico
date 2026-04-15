@@ -1,0 +1,142 @@
+[
+    {
+        "usuario_id": 1,
+        "nivel": "principiante",
+        "estudios": "bachillerato",
+        "intereses": ["programacion", "web"],
+        "horas_estudio": 5,
+        "cursos": {
+            "python": 5,
+            "sql": 4,
+            "ia": 0,
+            "web": 3,
+            "bigdata": 0
+        }
+    },
+    {
+        "usuario_id": 2,
+        "nivel": "intermedio",
+        "estudios": "universidad",
+        "intereses": ["datos", "ia"],
+        "horas_estudio": 10,
+        "cursos": {
+            "python": 4,
+            "sql": 5,
+            "ia": 2,
+            "web": 1,
+            "bigdata": 3
+        }
+    },
+    {
+        "usuario_id": 3,
+        "nivel": "avanzado",
+        "estudios": "master",
+        "intereses": ["ia", "bigdata"],
+        "horas_estudio": 15,
+        "cursos": {
+            "python": 1,
+            "sql": 2,
+            "ia": 5,
+            "web": 1,
+            "bigdata": 5
+        }
+    },
+    {
+        "usuario_id": 4,
+        "nivel": "principiante",
+        "estudios": "fp",
+        "intereses": ["web", "diseño"],
+        "horas_estudio": 6,
+        "cursos": {
+            "python": 2,
+            "sql": 1,
+            "ia": 0,
+            "web": 5,
+            "bigdata": 0
+        }
+    },
+    {
+        "usuario_id": 5,
+        "nivel": "intermedio",
+        "estudios": "universidad",
+        "intereses": ["programacion", "datos"],
+        "horas_estudio": 8,
+        "cursos": {
+            "python": 5,
+            "sql": 3,
+            "ia": 1,
+            "web": 2,
+            "bigdata": 2
+        }
+    },
+    {
+        "usuario_id": 6,
+        "nivel": "avanzado",
+        "estudios": "doctorado",
+        "intereses": ["ia", "investigacion"],
+        "horas_estudio": 20,
+        "cursos": {
+            "python": 3,
+            "sql": 2,
+            "ia": 5,
+            "web": 0,
+            "bigdata": 4
+        }
+    },
+    {
+        "usuario_id": 7,
+        "nivel": "principiante",
+        "estudios": "bachillerato",
+        "intereses": ["videojuegos", "programacion"],
+        "horas_estudio": 4,
+        "cursos": {
+            "python": 3,
+            "sql": 1,
+            "ia": 0,
+            "web": 2,
+            "bigdata": 0
+        }
+    },
+    {
+        "usuario_id": 8,
+        "nivel": "intermedio",
+        "estudios": "fp",
+        "intereses": ["bigdata", "datos"],
+        "horas_estudio": 12,
+        "cursos": {
+            "python": 4,
+            "sql": 4,
+            "ia": 2,
+            "web": 1,
+            "bigdata": 5
+        }
+    },
+    {
+        "usuario_id": 9,
+        "nivel": "avanzado",
+        "estudios": "master",
+        "intereses": ["arquitectura", "bigdata"],
+        "horas_estudio": 18,
+        "cursos": {
+            "python": 2,
+            "sql": 3,
+            "ia": 4,
+            "web": 1,
+            "bigdata": 5
+        }
+    },
+    {
+        "usuario_id": 10,
+        "nivel": "intermedio",
+        "estudios": "universidad",
+        "intereses": ["web", "ia"],
+        "horas_estudio": 9,
+        "cursos": {
+            "python": 3,
+            "sql": 2,
+            "ia": 3,
+            "web": 4,
+            "bigdata": 1
+        }
+    }
+]

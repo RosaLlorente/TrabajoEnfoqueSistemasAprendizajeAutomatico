@@ -1,0 +1,5 @@
+flask
+pandas
+scikit-learn
+matplotlib
+#Comando de instalación: pip install -r .\requirements.txt

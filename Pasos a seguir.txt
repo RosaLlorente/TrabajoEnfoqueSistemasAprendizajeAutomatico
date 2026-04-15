@@ -1,0 +1,140 @@
+1.Instalar librerias de Python flask nltk scikit-learn.
+    -Flask es un framework para el desarrollo de proyectos web en Python.
+    -Pandas es una librería especializada en el manejo y análisis de datos, trabajando con estructuras como DataFrames.
+    -Scikit-learn es una biblioteca utilizada para tareas de aprendizaje automático como clasificación, regresión y clustering.
+    -Matplotlib es una librería para crear gráficos y visualizaciones de datos en Python, como líneas, barras e histogramas.
+
+2.Analisis del problema
+    Se necesita:
+    -Entrada de datos
+    -Procesamiento de datos:
+        -Depuración de texto: convertir a minúsculas, eliminar acentos y puntuación, pasar los datos a tipos numéricos.
+    -Entrenar modelo con tecnica KMeans
+    -Realizar analisis de calidad
+    -Visualización de datos
+    -Respuesta: generar salida relevante.
+    -Salida de datos en tiempo real
+
+3.Preparar archivo JSON para tener datos para entrenar el modelo.Estructura:
+    -usuario_id
+    -nivel
+    -estudios
+    -intereses
+    -horas_estudio
+    -cursos
+        -curso1
+        -curso2
+
+4.Realizar tratamiento de datos
+    -Limpieza y normalización del texto:
+        -Convertir a minúsculas.
+        -Eliminación de acentos y carácteres extraños.
+        -Limpia columnas de texto
+        -Limpia listas de intereses
+    -Pasar datos a datos númericos:
+        -Expandir la columna 'cursos' (diccionario) en columnas numéricas.
+        -Convierte la columna 'nivel' a valores numéricos.
+        -Convierte la columna 'estudios' a valores numéricos.
+        Convierte la columna 'intereses' en variables binarias.
+5.Preparar el modelo.
+    -Carga y normalización del archivo de datos
+    -Entrenamiento del modelo
+        -Eliminar el id_usuario ya que no es un dato util de agrupación
+        -Usar tecnica de Kmeans para agrupar semejantes
+        -Guarda el grupo de cada usuario
+    -Recomendaciones generadas
+        -Buscar el usuario por id_usuario
+        -Mira a qué grupo pertenece
+        -Busca usuarios parecidos
+        -Saca la media de lo que les gusta
+        -Ordena de más importante a menos
+    -Ver calidad del modelo
+    NOTA: No se puede medir la precisión por la tecnica utilizada,sin embargo, se puede medir la calidad con Silhouette Score(mide qué tan bien están separados los grupos)
+    que es la que más destaca actualmente.También se puede utilizar Inertia que mide qué tan compactos están los grupos.
+    Esto asegura datos consistentes y preparados para el entrenamiento del modelo.
+
+6.Realizar analisis de los datos
+    -Carga  del archivo de datos
+    - Conocer la estructura general del conjunto de datos mediante la visualización de tipos de variables y valores disponibles.
+    - Detectar posibles valores nulos o inconsistencias en los datos.
+    - Obtener estadísticas descriptivas de las variables numéricas, como medias, desviaciones estándar, valores mínimos y máximos.
+    - Analizar la distribución de variables categóricas relevantes, como el nivel educativo del usuario y el tipo de estudios.
+    -Detección de patrones iniciales,desequilibrios en los datos o si existen sesgos en niveles o estudios.
+
+7. Realizar visualización de los datos
+    -Cargar y tratar los datos
+    -Visualización de variables categóricas
+        - Crear gráfico de barras para:
+            - Distribución de niveles de usuarios
+            - Distribución de estudios
+        - Permite observar qué perfiles son más frecuentes
+    -Visualización de variables numéricas
+        - Crear histogramas para:
+            - Horas de estudio
+        - Permite analizar concentración y dispersión de usuarios
+    -Diseño de los gráficos
+            - Añadir títulos descriptivos
+            - Etiquetas en ejes (X e Y)
+            - Ajustar layout para evitar solapamientos
+    -Interpretación de resultados
+            - Analizar visualmente:
+                - Usuarios predominantes
+                - Rangos de horas de estudio
+                - Posibles agrupaciones naturales
+8.Aplicación web e integración con frontend (Flask)
+
+   Se desarrolla una aplicación web utilizando Flask con el objetivo de desplegar el sistema de recomendación de cursos como una herramienta 
+   funcional accesible para el usuario final. Esta capa actúa como puente entre el modelo de Machine Learning y la interfaz web, permitiendo 
+   una interacción directa con el sistema.
+
+    A diferencia de un modelo aislado, la aplicación integra todo el flujo del proyecto: desde la carga y tratamiento de datos hasta la 
+    generación de recomendaciones personalizadas en tiempo real.
+
+    Funcionalidades principales:
+
+        -Carga del modelo de recomendación
+            -Se ejecuta el modelo basado en KMeans clustering.
+            -El modelo agrupa usuarios según similitud de comportamiento, nivel, estudios, intereses y cursos.
+            -Se genera una segmentación automática de usuarios en clusters.
+        -Entrada de datos desde el usuario
+            -El usuario introduce su usuario_id desde la interfaz web.
+            -Flask recibe esta información mediante formularios HTML (POST request).
+        -Generación de recomendaciones personalizadas
+            -El sistema identifica el grupo (cluster) al que pertenece el usuario.
+            -Se comparan usuarios similares dentro del mismo grupo.
+            -Se calcula una media de comportamiento del grupo para identificar tendencias.
+            -Se ordenan los resultados para mostrar los cursos más relevantes.
+        -Evaluación del modelo en tiempo real (en consola)
+            -Se calcula el Silhouette Score para medir la calidad de los clusters.
+            -Se analiza la inercia del modelo, que indica la compactación de los grupos.
+            -Estas métricas permiten validar el rendimiento del sistema de recomendación.
+    Conexión con el frontend:
+
+        -El usuario accede a la interfaz web.
+        -Introduce su ID de usuario.
+        -Flask recibe la petición y ejecuta el modelo.
+        -El modelo:
+            -Carga datos tratados
+            -Aplica KMeans
+            -Asigna cluster al usuario
+            -Genera recomendaciones basadas en usuarios similares
+        -Flask devuelve los resultados al frontend.
+
+    Resultado final:El sistema se convierte en una aplicación web interactiva de recomendación de cursos, donde el modelo de Machine Learning 
+    deja de ser un proceso aislado y pasa a ser una herramienta funcional en tiempo real.Además, la integración con el frontend permite una 
+    experiencia de usuario completa, mientras que las métricas de evaluación garantizan el análisis del rendimiento del modelo.
+
+-------------------------
+ENLACES
+https://www.ibm.com/think/topics/unsupervised-learning
+https://en.wikipedia.org/wiki/K-means_clustering
+https://www.geeksforgeeks.org/python/matplotlib-tutorial/
+https://realpython.com/k-means-clustering-python/
+https://towardsdatascience.com/k-means-clustering-explained-4528df86a120/
+https://docs.python.org/3/
+https://flask.palletsprojects.com/en/stable/
+https://pandas.pydata.org/docs/
+https://scikit-learn.org/stable/
+https://matplotlib.org/stable/
+
+

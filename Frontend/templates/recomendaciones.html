@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendaciones</title>
+    <link rel="stylesheet" href="../static/css/recomendaciones.css">
+</head>
+<body>
+    <h1>Cursos recomendados</h1>
+
+    <ul>
+    {% for curso, valor in cursos.items() %}
+        <li>
+            <span>{{ curso }}</span>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <a href="/">Volver</a>
+</body>
+</html>
